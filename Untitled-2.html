@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise for Maria</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow:hidden;
+}
+
+/* Gift Screen */
+
+#giftScreen{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+/* Main content */
+
+#mainContent{
+display:none;
+padding-top:100px;
+}
+
+.container{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+width:80%;
+max-width:500px;
+margin:auto;
+backdrop-filter:blur(10px);
+}
+
+.message{
+font-size:18px;
+margin-top:15px;
+line-height:1.6;
+}
+
+#countdown{
+font-size:22px;
+margin-top:20px;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+position:absolute;
+}
+
+.heart:before{top:-10px;}
+.heart:after{left:-10px;}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(45deg);}
+100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Gift screen -->
+
+<div id="giftScreen">
+
+<h2>Maria Aziz 💖</h2>
+<p>Tap the gift to open your surprise 🎁</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+</div>
+
+<!-- Main content -->
+
+<div id="mainContent">
+
+<div class="container">
+
+<h1>Happy Birthday in Advance 🎂</h1>
+
+<h2>Dear Maria Aziz 💕</h2>
+
+<p class="message">
+May your life always be filled with happiness, smiles, and beautiful moments ✨  
+You are a very special person and you deserve all the joy in the world 🌸  
+
+Wishing you a wonderful birthday in advance 🎉  
+
+With best wishes,  
+<b>Ahmad ❤️</b>
+</p>
+
+<div id="countdown"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* open gift */
+
+function openGift(){
+document.getElementById("giftScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+}
+
+/* countdown */
+
+var birthday=new Date("March 29, 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+var distance=birthday-now;
+
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+" Days "+hours+" Hours "+minutes+" Minutes "+seconds+" Seconds left until your birthday 🎂";
+
+},1000);
+
+
+/* floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
